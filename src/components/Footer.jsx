@@ -1,6 +1,7 @@
 
 import { motion } from 'framer-motion'
 import { Heart } from 'lucide-react'
+import { openEmailModal } from '../utils/emailHelper'
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
@@ -47,7 +48,11 @@ const Footer = () => {
              </a>
              <a 
                href="mailto:mhhsan341@gmail.com" 
-               className="text-gray-500 hover:text-green-500 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5"
+               onClick={(e) => {
+                 e.preventDefault()
+                 openEmailModal('Inquiry via Portfolio Footer')
+               }}
+               className="text-gray-500 hover:text-green-500 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
              >
                Email
              </a>

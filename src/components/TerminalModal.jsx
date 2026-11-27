@@ -48,9 +48,15 @@ ENGINEERING & TOOLS:
   Read paper: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6771787`,
 
   experience: `PROFESSIONAL EXPERIENCE:
+  • Intern Software Engineer @ BWJ Tech Ltd. (Nov 2025 — Present)
+    - Contributing to full-stack web solutions, scalable architecture, and modern agile software engineering.
+    - Website: https://www.bwjtech.com/
+  • School Teacher @ Shahid Cadet School & College (2025 — Present)
+    - Dynamic learning mentorship, ICT concepts, and leadership development.
   • Medical Billing Agent @ IntelliGency Solutions (Oct 2024 — Dec 2024)
     - High-precision data auditing and systematic resolution of billing discrepancies.
-    - 100% integrity medical record management.`,
+    - 100% integrity medical record management.
+    - Website: https://www.intelligencysolutions.com/`,
 
   contact: `GET IN TOUCH:
   • Email:    mhhsan341@gmail.com

@@ -4,6 +4,7 @@ import { Download, ArrowRight, Terminal as TerminalIcon } from 'lucide-react'
 import Emon from '../assets/Emon.webp'
 import { HackerText } from './HackerText'
 import { MagneticButton } from './MagneticButton'
+import ParticleText from './ParticleText'
 
 // --- Typewriter Sub-Component ---
 const Typewriter = ({ texts }) => {
@@ -67,15 +68,38 @@ const Hero = () => {
             <span className="w-8 h-0.5 bg-green-500"></span>
             <HackerText text="MERN STACK DEVELOPER" speed={40} className="font-mono text-xs uppercase" />
           </motion.div>
-          
-          <motion.h1
+
+          {/* Interactive ParticleText Heading */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-4xl md:text-6xl font-extrabold leading-tight mb-4 text-white"
+            className="w-full h-[190px] sm:h-[230px] md:h-[260px] my-2 select-none"
           >
-            Hi, I&apos;m <span className="text-green-500">Emon</span>
-          </motion.h1>
+            <ParticleText
+              text="Hi, I'm Emon"
+              particleSize={2.2}
+              density={4}
+              color="#ffffff"
+              highlightColor="#22c55e"
+              highlightMode="motion"
+              shape="circle"
+              intro="gather"
+              scatter={190}
+              gatherDuration={1600}
+              stagger={420}
+              clickBurst
+              burstStrength={1}
+              pointerRepel={42}
+              repelRadius={120}
+              idleDrift={0.8}
+              trigger="mount"
+              fontSize="clamp(2.6rem, 6vw, 4.6rem)"
+              fontWeight={800}
+              fontFamily="inherit"
+              glow
+            />
+          </motion.div>
           
           <motion.h2
             initial={{ opacity: 0, y: 20 }}

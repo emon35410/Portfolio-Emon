@@ -6,6 +6,7 @@ import {
   Github, Linkedin, Facebook, Instagram, Phone, CheckCircle2, AlertCircle, Copy, Check
 } from 'lucide-react'
 import { HackerText } from './HackerText'
+import { openEmailModal } from '../utils/emailHelper'
 
 const EMAIL = 'mhhsan341@gmail.com'
 const PHONE_DISPLAY = '+880 1886927118'
@@ -246,7 +247,16 @@ const Contact = () => {
                       <p>
                         {submitError}{' '}
                         Please try again, or email me directly at{' '}
-                        <a href={`mailto:${EMAIL}`} className="underline font-semibold text-red-200 break-all">{EMAIL}</a>.
+                        <a
+                          href={`mailto:${EMAIL}`}
+                          onClick={(e) => {
+                            e.preventDefault()
+                            openEmailModal('Direct Inquiry via Portfolio')
+                          }}
+                          className="underline font-semibold text-red-200 break-all cursor-pointer"
+                        >
+                          {EMAIL}
+                        </a>.
                       </p>
                     </motion.div>
                   )}
@@ -313,6 +323,12 @@ const Contact = () => {
                   {info.href ? (
                     <a
                       href={info.href}
+                      onClick={(e) => {
+                        if (info.label === 'Email') {
+                          e.preventDefault()
+                          openEmailModal('Portfolio Contact Inquiry')
+                        }
+                      }}
                       aria-label={info.ariaLabel}
                       className="flex items-center gap-4 sm:gap-5 min-w-0 flex-1 cursor-pointer"
                     >

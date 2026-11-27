@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Home, Mail, Terminal } from 'lucide-react'
+import { openEmailModal } from '../utils/emailHelper'
 
 const NotFound = () => {
   useEffect(() => {
@@ -61,7 +62,11 @@ const NotFound = () => {
           </a>
           <a
             href="mailto:mhhsan341@gmail.com"
-            className="inline-flex items-center justify-center gap-2 border border-white/10 hover:border-green-500/50 hover:bg-green-500/5 text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors"
+            onClick={(e) => {
+              e.preventDefault()
+              openEmailModal('Page Not Found Inquiry')
+            }}
+            className="inline-flex items-center justify-center gap-2 border border-white/10 hover:border-green-500/50 hover:bg-green-500/5 text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors cursor-pointer"
           >
             <Mail size={16} /> Email Me
           </a>

@@ -2,23 +2,52 @@ import { motion } from 'framer-motion'
 import {
   Briefcase,
   GraduationCap,
+  Code2,
   CheckCircle2,
   Database,
   FileSearch,
   Building2,
   Calendar,
   Sparkles,
-  Users
+  Users,
+  ExternalLink
 } from 'lucide-react'
 import { HackerText } from './HackerText'
 import { SpotlightCard } from './SpotlightCard'
+import bwjLogo from '../assets/experience/bwj-tech.jpg'
+import intelligencyLogo from '../assets/experience/intelligency-solutions.jpg'
+import shahidCadetLogo from '../assets/experience/shahid-cadet.jpg'
 
 const experiences = [
   {
+    role: "Intern Software Engineer",
+    company: "BWJ Tech Ltd.",
+    website: "https://www.bwjtech.com/",
+    period: "Nov 2025 — Present",
+    isCurrent: true,
+    logo: bwjLogo,
+    icon: Code2,
+    description:
+      "Selected as Intern Software Engineer contributing to full-stack web solutions, scalable architecture, and modern agile software engineering practices.",
+    points: [
+      { text: "Architecting and developing modular, high-performance web components.", icon: Code2 },
+      { text: "Collaborating with cross-functional engineering teams in agile sprints.", icon: CheckCircle2 },
+      { text: "Implementing robust API integrations and optimizing full-stack data flows.", icon: Database }
+    ],
+    skills: [
+      "Software Engineering",
+      "React / Full-Stack",
+      "RESTful APIs",
+      "System Architecture",
+      "Git & Agile Workflows"
+    ]
+  },
+  {
     role: "School Teacher",
     company: "Shahid Cadet School & College",
-    period: "Oct 2025 — Present",
+    period: "2025 — Present",
     isCurrent: true,
+    logo: shahidCadetLogo,
     icon: GraduationCap,
     description:
       "Fostered dynamic learning environments, improved student engagement, and mastered advanced communication, mentorship, and leadership skills.",
@@ -27,16 +56,20 @@ const experiences = [
       { text: "Managed student academic tracking, assessments, and structured records.", icon: Database },
       { text: "Built exceptional public speaking, interpersonal, and team leadership skills.", icon: Users }
     ],
-    skills: ["ICT & Programming Concepts",
-  "Higher Mathematics & Logic",
-  "Physics & Analytical Problem Solving",
-  "Instructional Design & Mentorship"]
+    skills: [
+      "ICT & Programming Concepts",
+      "Higher Mathematics & Logic",
+      "Physics & Problem Solving",
+      "Instructional Mentorship"
+    ]
   },
   {
     role: "Medical Billing Agent",
     company: "IntelliGency Solutions",
+    website: "https://www.intelligencysolutions.com/",
     period: "Oct 2024 — Dec 2024",
     isCurrent: false,
+    logo: intelligencyLogo,
     icon: Briefcase,
     description:
       "Specialized in high-precision healthcare data auditing, insurance claim verification, and systematic resolution of complex billing discrepancies.",
@@ -45,7 +78,13 @@ const experiences = [
       { text: "Handled sensitive health records with 100% data confidentiality and integrity.", icon: Database },
       { text: "Optimized operational record management and claims auditing workflows.", icon: CheckCircle2 }
     ],
-    skills: ["Data Auditing", "Records Integrity", "Discrepancy Resolution", "HIPAA Compliance", "Analytical Problem-Solving"]
+    skills: [
+      "Data Auditing",
+      "Records Integrity",
+      "Discrepancy Resolution",
+      "HIPAA Compliance",
+      "Analytical Problem-Solving"
+    ]
   }
 ]
 
@@ -53,7 +92,7 @@ const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.25, delayChildren: 0.1 }
+    transition: { staggerChildren: 0.2, delayChildren: 0.1 }
   }
 }
 
@@ -70,9 +109,9 @@ const Experience = () => {
   return (
     <div id="experience" className="py-16 md:py-24 relative overflow-hidden">
       {/* Background Decorative Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(600px,100vw)] h-[500px] bg-emerald-500/5 blur-[130px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(650px,100vw)] h-[500px] bg-emerald-500/5 blur-[130px] rounded-full pointer-events-none -z-10" />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Title Section */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
@@ -98,7 +137,7 @@ const Experience = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch"
         >
           {experiences.map((exp, expIndex) => {
             const Icon = exp.icon
@@ -108,7 +147,7 @@ const Experience = () => {
                 <SpotlightCard
                   enableTilt={false}
                   spotlightColor="rgba(16, 185, 129, 0.14)"
-                  className="relative h-full flex flex-col justify-between p-6 sm:p-8 md:p-9 rounded-3xl bg-[#070d1b]/90 border border-white/5 hover:border-emerald-500/30 transition-all duration-500 shadow-2xl overflow-hidden group"
+                  className="relative h-full flex flex-col justify-between p-6 sm:p-7 md:p-8 rounded-3xl bg-[#070d1b]/90 border border-white/5 hover:border-emerald-500/30 transition-all duration-500 shadow-2xl overflow-hidden group"
                 >
                   {/* Background Watermark Icon */}
                   <div className="absolute -right-6 -top-6 text-white/[0.02] group-hover:text-emerald-500/[0.06] group-hover:scale-105 group-hover:rotate-6 transition-all duration-700 pointer-events-none select-none">
@@ -117,11 +156,22 @@ const Experience = () => {
 
                   {/* Card Content Top */}
                   <div className="relative z-10">
-                    {/* Header Row: Icon + Timeline Badge */}
+                    {/* Header Row: Company Logo / Icon + Timeline Badge */}
                     <div className="flex items-center justify-between gap-3 mb-6">
-                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 group-hover:border-emerald-400/60 transition-all duration-300 shadow-[0_0_20px_rgba(16,185,129,0.15)]">
-                        <Icon size={26} strokeWidth={1.8} />
-                      </div>
+                      {exp.logo ? (
+                        <div className="w-14 h-14 rounded-2xl bg-white p-1.5 border border-emerald-500/20 flex items-center justify-center group-hover:scale-105 group-hover:border-emerald-400/60 transition-all duration-300 shadow-[0_0_20px_rgba(16,185,129,0.15)] overflow-hidden shrink-0">
+                          <img
+                            src={exp.logo}
+                            alt={exp.company}
+                            className="w-full h-full object-contain rounded-xl"
+                            loading="lazy"
+                          />
+                        </div>
+                      ) : (
+                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 group-hover:border-emerald-400/60 transition-all duration-300 shadow-[0_0_20px_rgba(16,185,129,0.15)] shrink-0">
+                          <Icon size={26} strokeWidth={1.8} />
+                        </div>
+                      )}
 
                       {exp.isCurrent ? (
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 shadow-sm shadow-emerald-500/20">
@@ -138,13 +188,27 @@ const Experience = () => {
 
                     {/* Role & Company */}
                     <div>
-                      <h4 className="text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-emerald-400 transition-colors">
+                      <h4 className="text-lg sm:text-xl font-bold text-white tracking-tight group-hover:text-emerald-400 transition-colors">
                         {exp.role}
                       </h4>
-                      <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-emerald-400/90 mt-1">
-                        <Building2 size={13} className="text-emerald-400 flex-shrink-0" />
-                        <span>{exp.company}</span>
-                      </p>
+                      {exp.website ? (
+                        <a
+                          href={exp.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-emerald-400/90 hover:text-emerald-300 transition-colors mt-1 group/link"
+                          title={`Visit ${exp.company} website`}
+                        >
+                          <Building2 size={13} className="text-emerald-400 flex-shrink-0" />
+                          <span>{exp.company}</span>
+                          <ExternalLink size={12} className="opacity-70 group-hover/link:opacity-100 transition-opacity" />
+                        </a>
+                      ) : (
+                        <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-emerald-400/90 mt-1">
+                          <Building2 size={13} className="text-emerald-400 flex-shrink-0" />
+                          <span>{exp.company}</span>
+                        </p>
+                      )}
                     </div>
 
                     {/* Description */}
@@ -153,16 +217,16 @@ const Experience = () => {
                     </p>
 
                     {/* Responsibility Points */}
-                    <div className="space-y-2.5 mt-6 border-t border-white/5 pt-6">
+                    <div className="space-y-2.5 mt-5 border-t border-white/5 pt-5">
                       {exp.points.map((item, idx) => {
                         const PointIcon = item.icon
                         return (
                           <div
                             key={idx}
-                            className="flex items-start gap-3 p-2.5 sm:p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] hover:bg-white/[0.05] hover:border-emerald-500/20 transition-all duration-300"
+                            className="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04] hover:bg-white/[0.05] hover:border-emerald-500/20 transition-all duration-300"
                           >
-                            <PointIcon size={15} className="text-emerald-400 shrink-0 mt-0.5" />
-                            <p className="text-xs sm:text-[13px] text-gray-300 font-medium leading-relaxed">
+                            <PointIcon size={14} className="text-emerald-400 shrink-0 mt-0.5" />
+                            <p className="text-xs text-gray-300 font-medium leading-relaxed">
                               {item.text}
                             </p>
                           </div>
@@ -172,8 +236,8 @@ const Experience = () => {
                   </div>
 
                   {/* Skills / Badges Footer */}
-                  <div className="relative z-10 pt-6 mt-6 border-t border-white/5">
-                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                  <div className="relative z-10 pt-5 mt-5 border-t border-white/5">
+                    <div className="flex flex-wrap gap-1.5">
                       {exp.skills.map((skill, sIdx) => (
                         <span
                           key={sIdx}

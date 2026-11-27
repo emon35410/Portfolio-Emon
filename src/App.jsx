@@ -20,6 +20,7 @@ import Publications from './components/Publications'
 import CyberGridBackground from './components/CyberGridBackground'
 import TerminalModal from './components/TerminalModal'
 import { SuperheroFX } from './components/SuperheroFX'
+import EmailModal from './components/EmailModal'
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
@@ -68,6 +69,7 @@ function App() {
       <CustomCursor />
       <ScrollToTop />
       <TerminalModal />
+      <EmailModal />
       <SuperheroFX />
 
       {/* 2. Fixed Navbar */}
