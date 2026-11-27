@@ -1,0 +1,6 @@
+# Allow all search engine crawlers
+User-agent: *
+Allow: /
+
+# Canonical Sitemap location
+Sitemap: https://portfolio-emon-10.netlify.app/sitemap.xml
