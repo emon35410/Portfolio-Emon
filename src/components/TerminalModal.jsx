@@ -1,13 +1,16 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Terminal as TerminalIcon, X, Maximize2, Minimize2, CornerDownLeft } from 'lucide-react'
+import { openEmailModal } from '../utils/emailHelper'
+
+const LINK_TOKEN_RE = /(https?:\/\/[^\s)]+|\/[A-Za-z0-9._-]+\.pdf|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\+880\s?\d{10})/g
 
 const COMMANDS = {
   help: `Available commands:
   • about       - Quick overview about Emon
   • skills      - Technical stack & capabilities
   • projects    - Top featured engineering works
-  • paper       - Research publication (EFAST 2026 / SSRN)
+  • paper       - Research publication (EFAST 2026) & B.Sc. Thesis
   • experience  - Professional journey & background
   • contact     - Contact details & social links
   • thor        - ⚡ Activate Thor God of Thunder FX
@@ -41,11 +44,16 @@ ENGINEERING & TOOLS:
   4. Blood Heroes   - Donor & Recipient Matching Platform with RBAC
      URL: https://bloodherosemon.netlify.app`,
 
-  paper: `RESEARCH PUBLICATION:
-  Title: "Seeing Without Understanding: Large Language Model Evaluation of Mobile User Interface Quality, Failure Taxonomy, and Architectural Explanation"
-  Venue: EFAST 2026 / SSRN Electronic Journal
-  Impact: Evaluated 3 open-weight LLMs across 270,000 ratings on 15,000 RICO screens.
-  Read paper: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6771787`,
+  paper: `RESEARCH & THESIS:
+  1. [Publication] "Seeing Without Understanding: Large Language Model Evaluation of Mobile User Interface Quality, Failure Taxonomy, and Architectural Explanation"
+     Venue: EFAST 2026 / SSRN Electronic Journal
+     Impact: Evaluated 3 open-weight LLMs across 270,000 ratings on 15,000 RICO screens.
+     Read paper: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6771787
+
+  2. [B.Sc. Thesis] "Evaluating Commercial and Open-Source Vision–Language Models for Clinical Decision Support on Handwritten Prescriptions in Bangladesh"
+     Institution: Department of CSE, Metropolitan University, Sylhet (Dec 2026)
+     Impact: Pharmacist-validated benchmark of 168 handwritten prescriptions (839 lines); evaluated 6 VLMs + QLoRA with a deterministic clinical hazard engine.
+     Read thesis: /Thesis_Manuscript.pdf`,
 
   experience: `PROFESSIONAL EXPERIENCE:
   • Intern Software Engineer @ BWJ Tech Ltd. (Nov 2025 — Present)
@@ -187,6 +195,64 @@ export const TerminalModal = () => {
     setInputVal('')
   }
 
+  const renderOutputWithLinks = (text) => {
+    const parts = text.split(LINK_TOKEN_RE)
+    return parts.map((part, idx) => {
+      if (!part) return null
+
+      // External HTTP/HTTPS URL or local PDF path
+      if (/^https?:\/\//.test(part) || /^\/[A-Za-z0-9._-]+\.pdf$/.test(part)) {
+        return (
+          <a
+            key={idx}
+            href={part}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2 decoration-emerald-500/50 hover:decoration-emerald-300 transition-colors break-all cursor-pointer"
+          >
+            {part}
+          </a>
+        )
+      }
+
+      // Email address -> open smart EmailModal
+      if (/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(part)) {
+        return (
+          <a
+            key={idx}
+            href={`mailto:${part}`}
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              setIsOpen(false)
+              openEmailModal('Inquiry via Terminal')
+            }}
+            className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2 decoration-emerald-500/50 hover:decoration-emerald-300 transition-colors cursor-pointer"
+          >
+            {part}
+          </a>
+        )
+      }
+
+      // Phone number
+      if (/^\+880\s?\d{10}$/.test(part)) {
+        return (
+          <a
+            key={idx}
+            href={`tel:${part.replace(/\s+/g, '')}`}
+            onClick={(e) => e.stopPropagation()}
+            className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2 decoration-emerald-500/50 hover:decoration-emerald-300 transition-colors cursor-pointer"
+          >
+            {part}
+          </a>
+        )
+      }
+
+      return part
+    })
+  }
+
   return (
     <>
       {/* Floating Trigger Button (Bottom Left) */}
@@ -263,7 +329,7 @@ export const TerminalModal = () => {
                     )}
                     {item.type === 'output' && (
                       <pre className="text-gray-300 whitespace-pre-wrap font-mono leading-relaxed pl-2 border-l-2 border-green-500/30">
-                        {item.text}
+                        {renderOutputWithLinks(item.text)}
                       </pre>
                     )}
                     {item.type === 'error' && (

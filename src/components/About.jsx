@@ -66,15 +66,14 @@ const About = () => {
 
             <div className="space-y-5 text-slate-400 text-lg leading-relaxed font-light">
               <p>
-                Hi, I&apos;m <span className="text-white font-medium border-b border-green-500/40">Mahmudul Hasan Emon</span>. 
-                I specialize in developing dynamic and user-centric web applications using the <span className="text-white">MERN stack</span>. 
-                My focus is always on delivering seamless digital experiences through clean and efficient code.
+                Hi, I&apos;m <span className="text-white font-medium border-b border-green-500/40">Mahmudul Hasan Emon</span> — a <span className="text-white">Web Developer</span>, <span className="text-white">MERN Stack Developer</span>, and <span className="text-white">Software Engineer</span> studying CSE at <span className="text-white">Metropolitan University, Sylhet</span>.
+                My focus is delivering fast, scalable, and user-centric web applications through clean, maintainable code.
               </p>
 
               <p>
                 Driven by a passion for continuous growth, I am currently exploring <span className="text-slate-200 font-semibold italic mr-2">Next.js</span> 
-                 to bridge the gap between frontend excellence and robust backend architecture, aiming to evolve into a versatile 
-                <span className="text-white"> Full-Stack Developer</span>.
+                 to bridge the gap between frontend excellence and robust backend architecture, evolving into a versatile 
+                <span className="text-white"> Full-Stack Software Engineer</span>.
               </p>
             </div>
           </motion.div>

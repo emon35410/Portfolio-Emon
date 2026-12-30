@@ -69,6 +69,11 @@ const Hero = () => {
             <HackerText text="MERN STACK DEVELOPER" speed={40} className="font-mono text-xs uppercase" />
           </motion.div>
 
+          {/* Semantic H1 for Search Engines & Screen Readers */}
+          <h1 className="sr-only">
+            Mahmudul Hasan Emon — Web Developer, MERN Stack Developer &amp; Software Engineer at Metropolitan University, Sylhet
+          </h1>
+
           {/* Interactive ParticleText Heading */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -111,9 +116,9 @@ const Hero = () => {
             <span className="text-green-500 font-bold">
               <Typewriter texts={[
                 "MERN Stack Developer",
-                "React Specialist",
-                "CSE Student",
-                "Web Enthusiast"
+                "Software Engineer",
+                "Web Developer",
+                "React Specialist"
               ]} />
             </span>
             <motion.span
@@ -131,7 +136,7 @@ const Hero = () => {
             transition={{ delay: 0.5, duration: 0.6 }}
             className="text-white/70 mb-8 max-w-lg leading-relaxed text-lg"
           >
-            Specializing in building modern, interactive, and high-performance web applications. Currently pursuing CSE at Metropolitan University, Batch 58.
+            Web Developer, MERN Stack Developer, and Intern Software Engineer specializing in modern, interactive, and high-performance web applications. Pursuing CSE at Metropolitan University, Sylhet (Batch 58).
           </motion.p>
 
           <motion.div

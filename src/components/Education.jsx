@@ -8,9 +8,9 @@ const Education = () => {
       type: "Academic",
       degree: "B.Sc. in Computer Science & Engineering",
       institution: "Metropolitan University, Sylhet",
-      period: "2023 — Present (4th Year / 2nd Semester)",
+      period: "2023 Jan — 2026 Dec (Completed)",
       location: "Sylhet, Bangladesh",
-      description: "Focusing on Software Engineering and Web Technologies. Currently working on my final-year thesis project.",
+      description: "Focused on Software Engineering, Artificial Intelligence, and Web Technologies. Completed B.Sc. thesis evaluating commercial and open-source Vision–Language Models for clinical decision support on handwritten prescriptions in Bangladesh.",
       skills: ["Structure Programming","Data Structures", "Algorithms", "DBMS", "Artificial Intelligence", "Machine Learning", "Software Engineering And Design Patterns","Web Programming","Computer Networks","Operating Systems","Compiler Construction","Bioinformatics"]
     },
     {

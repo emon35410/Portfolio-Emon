@@ -16,6 +16,7 @@ import LoadingScreen from './components/LoadingScreen'
 import CustomCursor from './components/CustomCursor'
 import Experience from './components/Experience'
 import Achievements from './components/Achievements'
+import Moments from './components/Moments'
 import Publications from './components/Publications'
 import CyberGridBackground from './components/CyberGridBackground'
 import TerminalModal from './components/TerminalModal'
@@ -141,6 +142,10 @@ function App() {
 
             <section id="recognitions">
               <Achievements />
+            </section>
+
+            <section id="moments">
+              <Moments />
             </section>
 
             <section id="contact">
