@@ -116,7 +116,7 @@ function App() {
           <section id="home"><Hero /></section>
 
           {/* Content Wrapper for better spacing */}
-          <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-24 md:space-y-32 py-10">
+          <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-10 md:space-y-14 py-4">
             <section id="about">
               <About />
             </section>

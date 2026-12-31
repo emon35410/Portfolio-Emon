@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
 import { motion, useMotionValue, useTransform, animate } from 'framer-motion'
 import { Download, ArrowRight, Terminal as TerminalIcon } from 'lucide-react'
-import Emon from '../assets/Emon.webp'
+import Emon from '../assets/Emon-Image.webp'
 import { HackerText } from './HackerText'
 import { MagneticButton } from './MagneticButton'
 import ParticleText from './ParticleText'
+import ProfileCard from './ui/ProfileCard'
 
 // --- Typewriter Sub-Component ---
 const Typewriter = ({ texts }) => {
@@ -49,7 +50,7 @@ const Hero = () => {
   }
 
   return (
-    <div className="min-h-screen min-h-[100svh] flex items-center pt-28 md:pt-24 pb-12 bg-transparent overflow-hidden">
+    <div className="min-h-[88svh] flex items-center pt-24 md:pt-20 pb-6 bg-transparent overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
         
         {/* Text Content Section */}
@@ -189,40 +190,37 @@ const Hero = () => {
           </motion.div>
         </motion.div>
 
-        {/* Profile Image Section */}
+        {/* Profile Card Section */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.2, duration: 0.8 }}
           className="flex justify-center md:justify-end order-1 md:order-2 relative"
         >
-          <div className="relative group">
+          <div className="relative">
             <div className="absolute -inset-10 rounded-full bg-green-500/10 blur-[100px] pointer-events-none" />
-
-            <motion.div
-              animate={{ y: [0, -12, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="relative w-64 h-80 md:w-80 md:h-[460px] bg-white/5 rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl z-10"
-            >
-              <img
-                src={Emon}
-                alt="Mahmudul Hasan Emon, MERN Stack Developer"
-                width={320}
-                height={460}
-                decoding="async"
-                className="w-full h-full object-cover object-top hover:scale-110 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/80 via-transparent to-transparent" />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1, duration: 0.6 }}
-              className="absolute -bottom-4 -left-4 bg-green-500 px-5 py-2.5 rounded-2xl shadow-xl hidden lg:block z-20"
-            >
-              <p className="text-[10px] text-black uppercase tracking-[0.2em] font-black">Open for Work</p>
-            </motion.div>
+            <ProfileCard
+              name="Mahmudul Hasan Emon"
+              title="MERN Stack Developer & Software Engineer"
+              handle="emon35410"
+              status="Open for Work"
+              statusColor="#22c55e"
+              contactText="Contact"
+              avatarUrl={Emon}
+              miniAvatarUrl={Emon}
+              holo={0.8}
+              glare={0.5}
+              tiltStrength={12}
+              parallax={8}
+              radius={20}
+              enableTilt={true}
+              intro={true}
+              showUserInfo={true}
+              enableMobileTilt={false}
+              theme="dark"
+              onContactClick={handleContactClick}
+              className="relative z-10"
+            />
           </div>
         </motion.div>
 

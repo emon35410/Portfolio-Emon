@@ -221,7 +221,7 @@ const Projects = () => {
   };
 
   return (
-    <div className="py-20 relative" ref={ref}>
+    <div className="py-6 md:py-8 relative" ref={ref}>
       <div className="max-w-7xl mx-auto px-4">
         {/* Header */}
         <motion.div

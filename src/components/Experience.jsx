@@ -107,7 +107,7 @@ const cardVariants = {
 
 const Experience = () => {
   return (
-    <div id="experience" className="py-16 md:py-24 relative overflow-hidden">
+    <div id="experience" className="py-6 md:py-8 relative overflow-hidden">
       {/* Background Decorative Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(650px,100vw)] h-[500px] bg-emerald-500/5 blur-[130px] rounded-full pointer-events-none -z-10" />
 

@@ -45,7 +45,7 @@ const Education = () => {
   }
 
   return (
-    <div className="py-14 relative overflow-hidden">
+    <div className="py-6 md:py-8 relative overflow-hidden">
       {/* Dynamic Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(500px,100vw)] h-[500px] bg-green-500/5 blur-[120px] -z-10 animate-pulse pointer-events-none" />
 

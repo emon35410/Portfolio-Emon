@@ -8,6 +8,7 @@ import {
   BookOpen
 } from 'lucide-react'
 import Emon_logo from '../assets/Emon-logo.webp'
+import ElectricLogo from './ui/ElectricLogo'
 
 
 // navItems list
@@ -123,7 +124,7 @@ const Navbar = () => {
           whileHover={{ scale: 1.05 }}
           onClick={(e) => { e.preventDefault(); handleNavClick('#home') }}
           aria-label="Emon — back to top"
-          className="flex items-center gap-3 cursor-pointer group"
+          className="flex items-center gap-2.5 cursor-pointer group"
         >
           <img
             src={Emon_logo}
@@ -132,9 +133,31 @@ const Navbar = () => {
             height={40}
             className="w-10 h-10 object-contain rounded-lg shadow-lg shadow-green-500/20"
           />
-          <span className="font-bold text-xl italic tracking-tighter hidden sm:block">
-            EMON<span className="text-green-500">.</span>
-          </span>
+          <div
+            className="hidden sm:block w-[176px] h-[68px] -my-3 -ml-4 -mr-5 relative pointer-events-auto"
+            style={{
+              WebkitMaskImage: 'radial-gradient(ellipse 74% 64% at 50% 50%, #000 52%, transparent 100%)',
+              maskImage: 'radial-gradient(ellipse 74% 64% at 50% 50%, #000 52%, transparent 100%)'
+            }}
+          >
+            <ElectricLogo
+              src="/emon-text-logo.svg"
+              color="#d1fae5"
+              glowColor="#22c55e"
+              scale={0.58}
+              glow={0.65}
+              thickness={1.15}
+              strands={3}
+              bend={0.35}
+              crackle={1.05}
+              arcs={0.8}
+              fill={0.22}
+              speed={2.2}
+              cursorRadius={55}
+              interactive
+            />
+          </div>
+          <span className="sr-only">EMON.</span>
         </motion.a>
 
         {/* Desktop Nav */}

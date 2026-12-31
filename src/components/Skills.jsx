@@ -66,7 +66,7 @@ const Skills = () => {
   }
 
   return (
-    <div className="py-20" ref={ref}>
+    <div className="py-6 md:py-8" ref={ref}>
       <div className="max-w-6xl mx-auto px-4">
         {/* Section Heading */}
         <motion.div

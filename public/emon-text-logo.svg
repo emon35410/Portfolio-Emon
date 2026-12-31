@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 90" width="672" height="180">
+  <g transform="skewX(-8) translate(16, 0)" fill="#ffffff">
+    <!-- E -->
+    <path d="M10 14 H62 V28 H27 V38 H56 V52 H27 V62 H62 V76 H10 Z" />
+    <!-- M -->
+    <path d="M74 14 H92 L110 47 L128 14 H146 V76 H130 V39 L115 66 H105 L90 39 V76 H74 Z" />
+    <!-- O -->
+    <path fill-rule="evenodd" d="M190 13 C211 13 224 26 224 45 C224 64 211 77 190 77 C169 77 156 64 156 45 C156 26 169 13 190 13 Z M190 27 C179 27 173 34 173 45 C173 56 179 63 190 63 C201 63 207 56 207 45 C207 34 201 27 190 27 Z" />
+    <!-- N -->
+    <path d="M236 14 H253 L276 51 V14 H292 V76 H276 L252 38 V76 H236 Z" />
+    <!-- Dot . -->
+    <circle cx="307" cy="68" r="8" />
+  </g>
+</svg>

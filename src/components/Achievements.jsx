@@ -1,7 +1,18 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Camera, HeartPulse, Users, Award, Microscope, ChevronLeft, ChevronRight, Layout } from 'lucide-react'
+import {
+  Camera,
+  HeartPulse,
+  Users,
+  Award,
+  Microscope,
+  ChevronLeft,
+  ChevronRight,
+  Layout,
+  RotateCw
+} from 'lucide-react'
 import { HackerText } from './HackerText'
+import FlipCard from './ui/FlipCard'
 
 // Asset imports
 import researchCert from '../assets/certificates/626.webp'
@@ -17,7 +28,6 @@ const Achievements = () => {
   const [itemsPerPage, setItemsPerPage] = useState(3)
 
   const data = [
-    
     {
       title: "Research 360°: A Complete Guide",
       provider: "Metropolitan University (MURS)",
@@ -51,7 +61,7 @@ const Achievements = () => {
       provider: "MU Photographic Society",
       icon: <Camera className="text-pink-400" size={20} />,
       image: photoCert,
-      desc: "Participated in an advanced visual storytelling seminar that explored the nuances of photojournalism, composition techniques, and the art of capturing compelling narratives."
+      desc: "Participated in an advanced visual storytelling seminar that explored the nuances of photo journalism, composition techniques, and the art of capturing compelling narratives."
     },
     {
       title: "Volunteer of the Year",
@@ -90,7 +100,7 @@ const Achievements = () => {
   }, [totalPages, currentPage])
 
   return (
-    <section id="achievements" className="py-10 relative overflow-hidden ">
+    <section id="achievements" className="py-6 relative overflow-hidden">
       {/* Background Glow */}
       <motion.div
         animate={{ scale: [1, 1.2, 1], opacity: [0.05, 0.1, 0.05] }}
@@ -98,7 +108,7 @@ const Achievements = () => {
         className="absolute top-[-20%] right-[-10%] w-[70%] h-[70%] bg-green-500/10 blur-[150px] rounded-full pointer-events-none"
       />
 
-      <div className="max-w-7xl mx-auto  relative z-10">
+      <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -112,10 +122,14 @@ const Achievements = () => {
               <HackerText text="Excellence" speed={35} />
             </span>
           </h2>
+          <p className="text-xs sm:text-sm font-mono text-slate-400 mt-3 flex items-center gap-1.5">
+            <RotateCw size={13} className="text-emerald-400" />
+            <span>Click or drag any certificate to flip for details</span>
+          </p>
         </motion.div>
 
-        {/* Grid Layout - Optimized for Mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 min-h-[500px]">
+        {/* FlipCard Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 min-h-[340px]">
           <AnimatePresence mode="popLayout">
             {currentItems.map((item, index) => (
               <motion.div
@@ -124,38 +138,95 @@ const Achievements = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="group bg-white/[0.02] border border-white/10 rounded-[2rem] p-3 md:p-4 hover:bg-white/[0.05] hover:border-green-500/30 transition-all duration-500 backdrop-blur-xl shadow-xl flex flex-col h-full"
+                className="w-full flex justify-center"
               >
-                {/* Image Containers */}
-                <div className="relative aspect-[4/3] md:h-52 rounded-2xl overflow-hidden cursor-pointer mb-5 border border-white/5 shadow-lg">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover object-top md:object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                    loading="lazy"
-                  />
-                  {/* Soft Vignette for better contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40 opacity-60" />
-                </div>
+                <FlipCard
+                  width="100%"
+                  height={330}
+                  radius={24}
+                  axis="y"
+                  flipOnClick
+                  draggable
+                  tilt
+                  tiltMax={10}
+                  glare
+                  glareOpacity={0.2}
+                  hoverScale={1.02}
+                  perspective={1100}
+                  stiffness={170}
+                  damping={20}
+                  background="#081021"
+                  color="#f8fafc"
+                  shadow
+                  shadowColor="#000000"
+                  shadowOpacity={0.45}
+                  ariaLabel={`${item.title} certificate — click or drag to flip`}
+                  front={
+                    <div className="relative w-full h-full flex flex-col bg-[#081021]">
+                      {/* Certificate Image */}
+                      <div className="relative flex-1 min-h-0 p-3 pb-2 flex items-center justify-center bg-[#040915]">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          loading="lazy"
+                          className="w-full h-full object-contain rounded-xl shadow-lg"
+                        />
+                        <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-emerald-500/30 text-emerald-300 text-[10px] font-mono font-semibold">
+                          <RotateCw size={10} />
+                          Flip
+                        </span>
+                      </div>
 
-                <div className="px-2 flex flex-col flex-grow">
-                  <div className="flex items-center gap-2 mb-3">
-                    <div className="p-2 bg-white/5 rounded-lg border border-white/10">
-                      {item.icon}
+                      {/* Compact Front Caption Bar */}
+                      <div className="px-4 py-3 border-t border-white/10 bg-[#081021] flex items-center gap-2.5 shrink-0">
+                        <div className="p-1.5 bg-white/5 rounded-lg border border-white/10 shrink-0">
+                          {item.icon}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-bold text-emerald-400/80 uppercase tracking-wider truncate">
+                            {item.provider}
+                          </p>
+                          <h3 className="text-sm font-bold text-white truncate">
+                            {item.title}
+                          </h3>
+                        </div>
+                      </div>
                     </div>
-                    <p className="text-[10px] font-bold text-green-400/70 uppercase tracking-widest leading-none">
-                      {item.provider}
-                    </p>
-                  </div>
+                  }
+                  back={
+                    <div className="relative w-full h-full p-6 flex flex-col justify-between bg-gradient-to-br from-[#0a1428] via-[#070d1b] to-[#050a14]">
+                      {/* Ambient Back Glow */}
+                      <div className="absolute -top-10 -right-10 w-36 h-36 bg-emerald-500/15 blur-3xl rounded-full pointer-events-none" />
 
-                  <h3 className="text-lg md:text-xl font-bold text-white mb-3 group-hover:text-green-400 transition-colors duration-300 leading-snug">
-                    {item.title}
-                  </h3>
+                      <div className="relative z-10">
+                        <div className="flex items-center gap-2.5 mb-4">
+                          <div className="p-2.5 bg-emerald-500/10 rounded-xl border border-emerald-500/25 shrink-0">
+                            {item.icon}
+                          </div>
+                          <p className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest leading-snug">
+                            {item.provider}
+                          </p>
+                        </div>
 
-                  <p className="text-gray-400 text-sm leading-relaxed opacity-80  mb-4">
-                    {item.desc}
-                  </p>
-                </div>
+                        <h3 className="text-lg font-extrabold text-white mb-3 leading-snug">
+                          {item.title}
+                        </h3>
+
+                        <p className="text-slate-300 text-xs sm:text-[13px] leading-relaxed">
+                          {item.desc}
+                        </p>
+                      </div>
+
+                      <div className="relative z-10 pt-3 mt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-emerald-400/80">
+                        <span>Verified Credential</span>
+                        <span className="inline-flex items-center gap-1">
+                          <RotateCw size={11} />
+                          Flip back
+                        </span>
+                      </div>
+                    </div>
+                  }
+                />
               </motion.div>
             ))}
           </AnimatePresence>
@@ -172,7 +243,7 @@ const Achievements = () => {
             >
               <ChevronLeft size={20} />
             </button>
-            
+
             <div className="flex gap-2.5">
               {[...Array(totalPages)].map((_, i) => (
                 <button

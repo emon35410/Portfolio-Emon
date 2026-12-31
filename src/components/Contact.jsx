@@ -181,7 +181,7 @@ const Contact = () => {
   })
 
   return (
-    <div className="py-16 md:py-24 relative overflow-hidden" ref={ref}>
+    <div className="py-6 md:py-10 relative overflow-hidden" ref={ref}>
       <div className="absolute top-0 left-0 w-64 md:w-96 h-64 md:h-96 bg-green-500/10 blur-[100px] -z-10" />
       <div className="absolute bottom-0 right-0 w-64 md:w-96 h-64 md:h-96 bg-blue-500/5 blur-[100px] -z-10" />
 
