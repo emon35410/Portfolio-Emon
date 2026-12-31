@@ -23,10 +23,11 @@ import photographyContestImg from '../assets/gallery/photography-contest.webp'
 const moments = [
   {
     id: 'thesis-supervisor',
-    title: 'Thesis Defense',
-    category: 'Defense',
+    title: 'Thesis Defense with Supervisor',
+    category: 'Thesis Defense',
     date: 'Dec 2026',
-    caption: 'With supervisor Muhammad Muzammil after defending our B.Sc. thesis.',
+    caption:
+      'Captured with our thesis supervisor Muhammad Muzammil right after successfully defending our B.Sc. CSE thesis on evaluating commercial and open-source Vision–Language Models for clinical decision support on handwritten prescriptions in Bangladesh.',
     image: thesisSupervisorImg,
     alt: 'Mahmudul Hasan Emon with thesis supervisor and teammates after B.Sc. thesis defense',
     objectPosition: 'object-[50%_35%]',
@@ -34,10 +35,11 @@ const moments = [
   },
   {
     id: 'thesis-team',
-    title: 'Thesis Team',
+    title: 'B.Sc. Thesis Research Team',
     category: 'Thesis',
     date: 'Dec 2026',
-    caption: 'With teammates Mostofa & Nishat holding our B.Sc. thesis reports.',
+    caption:
+      'Standing proudly with my thesis teammates Mostofa & Nishat holding our completed hardbound B.Sc. CSE thesis reports at Metropolitan University, Sylhet — marking the culmination of months of hospital data collection, pharmacist validation, and VLM benchmarking.',
     image: thesisTeamImg,
     alt: 'Mahmudul Hasan Emon with B.Sc. thesis teammates holding bound thesis reports',
     objectPosition: 'object-[50%_28%]',
@@ -45,10 +47,11 @@ const moments = [
   },
   {
     id: 'research-360',
-    title: 'Research 360°',
+    title: 'Research 360° Bootcamp',
     category: 'Bootcamp',
     date: 'Feb 2026',
-    caption: 'Completed the 7-day Research 360° bootcamp and received certificate.',
+    caption:
+      'Successfully completed the intensive 7-day Research 360° bootcamp organized by Metropolitan University Research Society (MURS) and received the Certificate of Completion covering methodology, ethics, and academic publishing.',
     image: research360Img,
     alt: 'Mahmudul Hasan Emon receiving Research 360 bootcamp completion certificate',
     objectPosition: 'object-[50%_30%]',
@@ -59,7 +62,8 @@ const moments = [
     title: 'Stories in Frames',
     category: 'Photography',
     date: 'MUPS',
-    caption: 'Participated in Stories in Frames contest and received certificate.',
+    caption:
+      'Participated in "Stories in Frames" — a visual storytelling seminar and photography contest hosted by the Metropolitan University Photographic Society (MUPS) — and received the Certificate of Participation on stage.',
     image: photographyContestImg,
     alt: 'Mahmudul Hasan Emon receiving Stories in Frames photography certificate',
     objectPosition: 'object-center',
@@ -214,27 +218,62 @@ const Moments = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(640px,100vw)] h-[440px] bg-emerald-500/5 blur-[130px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-2 sm:px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Column: Header + Live Synced Moment Info + Controls */}
+        {/* Section Header (Always on Top) */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="flex flex-col items-center text-center mb-8 lg:mb-10"
+        >
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-bold tracking-widest uppercase mb-3">
+            <Sparkles size={12} className="animate-spin" style={{ animationDuration: '8s' }} />
+            <span>Beyond the Code</span>
+          </div>
+
+          <h3 className="text-3xl sm:text-4xl md:text-5xl font-black italic text-white tracking-tight">
+            <HackerText text="Moments & Highlights" speed={28} />
+          </h3>
+          <div className="w-20 h-1 bg-gradient-to-r from-emerald-500 to-green-400 mt-4 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.5)]" />
+        </motion.div>
+
+        {/* Responsive Grid: Image 1st on Mobile, Description 2nd; Side-by-Side on Desktop */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          {/* Interactive 3D CardSwap Stack (1st on Mobile, Right on Desktop) */}
+          <div className="order-1 lg:order-2 lg:col-span-7 w-full h-[380px] sm:h-[460px] md:h-[520px] relative">
+            <CardSwap
+              ref={swapRef}
+              items={swapItems}
+              width={360}
+              height={420}
+              cardDistance={50}
+              verticalDistance={46}
+              depth={85}
+              skewAmount={5}
+              visibleCards={4}
+              delay={4200}
+              autoplay={lightboxIndex === null}
+              pauseOnHover
+              draggable
+              cardRadius={22}
+              theme="dark"
+              onChange={(idx) => setFrontIndex(idx)}
+              onCardClick={(idx) => {
+                if (idx === frontIndex) setLightboxIndex(idx)
+              }}
+            />
+          </div>
+
+          {/* Active Moment Description & Controls (2nd on Mobile, Left on Desktop) */}
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left"
+            className="order-2 lg:order-1 lg:col-span-5 flex flex-col items-center lg:items-start text-left"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-bold tracking-widest uppercase mb-3">
-              <Sparkles size={12} className="animate-spin" style={{ animationDuration: '8s' }} />
-              <span>Beyond the Code</span>
-            </div>
-
-            <h3 className="text-3xl sm:text-4xl md:text-5xl font-black italic text-white tracking-tight">
-              <HackerText text="Moments & Highlights" speed={28} />
-            </h3>
-            <div className="w-20 h-1 bg-gradient-to-r from-emerald-500 to-green-400 mt-4 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.5)]" />
-
             {/* Active Card Info Panel */}
-            <div className="mt-8 w-full max-w-md p-5 rounded-3xl bg-[#070d1b]/90 border border-white/10 shadow-xl">
+            <div className="w-full max-w-lg p-5 sm:p-6 rounded-3xl bg-[#070d1b]/90 border border-white/10 shadow-xl">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentMoment.id}
@@ -256,7 +295,7 @@ const Moments = () => {
                   <h4 className="text-lg sm:text-xl font-bold text-white leading-snug">
                     {currentMoment.title}
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">
                     {currentMoment.caption}
                   </p>
                 </motion.div>
@@ -297,35 +336,10 @@ const Moments = () => {
               </div>
             </div>
 
-            <p className="text-[11px] font-mono text-slate-500 mt-4">
+            <p className="text-[11px] font-mono text-slate-500 mt-3.5 text-center lg:text-left">
               Drag or fling the front card · click any card behind to bring it forward
             </p>
           </motion.div>
-
-          {/* Right Column: Interactive 3D CardSwap Stack */}
-          <div className="lg:col-span-7 w-full h-[460px] sm:h-[520px] md:h-[560px] relative">
-            <CardSwap
-              ref={swapRef}
-              items={swapItems}
-              width={360}
-              height={420}
-              cardDistance={50}
-              verticalDistance={46}
-              depth={85}
-              skewAmount={5}
-              visibleCards={4}
-              delay={4200}
-              autoplay={lightboxIndex === null}
-              pauseOnHover
-              draggable
-              cardRadius={22}
-              theme="dark"
-              onChange={(idx) => setFrontIndex(idx)}
-              onCardClick={(idx) => {
-                if (idx === frontIndex) setLightboxIndex(idx)
-              }}
-            />
-          </div>
         </div>
       </div>
 

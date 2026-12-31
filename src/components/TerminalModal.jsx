@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Terminal as TerminalIcon, X, Maximize2, Minimize2, CornerDownLeft } from 'lucide-react'
 import { openEmailModal } from '../utils/emailHelper'
+import SpecularButton from './ui/SpecularButton'
 
 const LINK_TOKEN_RE = /(https?:\/\/[^\s)]+|\/[A-Za-z0-9._-]+\.pdf|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\+880\s?\d{10})/g
 
@@ -256,20 +257,38 @@ export const TerminalModal = () => {
   return (
     <>
       {/* Floating Trigger Button (Bottom Left) */}
-      <motion.button
-        initial={{ opacity: 0, scale: 0.8 }}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.85 }}
         animate={{ opacity: 1, scale: 1 }}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setIsOpen(true)}
-        className="fixed bottom-[58px] sm:bottom-6 left-3 sm:left-6 z-40 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-1.5 sm:py-2.5 rounded-full bg-[#0a101e]/90 hover:bg-[#0f172a] border border-green-500/30 hover:border-green-500/60 shadow-lg shadow-green-500/10 text-xs font-mono text-green-400 backdrop-blur-md transition-all group"
-        aria-label="Open Interactive Terminal"
+        className="fixed bottom-[46px] sm:bottom-5 left-2.5 sm:left-5 z-40"
       >
-        <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-        <TerminalIcon size={14} className="text-green-400 group-hover:rotate-6 transition-transform" />
-        <span className="font-bold tracking-wider hidden sm:inline">TERMINAL</span>
-        <span className="text-[10px] bg-green-500/10 text-green-300 px-1.5 py-0.5 rounded border border-green-500/20">~</span>
-      </motion.button>
+        <SpecularButton
+          size="none"
+          radius={999}
+          tint="#0a101e"
+          tintOpacity={0.88}
+          blur={12}
+          textColor="#4ade80"
+          lineColor="#4ade80"
+          baseColor="#14532d"
+          intensity={1}
+          idleIntensity={0.35}
+          shineSize={12}
+          shineFade={36}
+          thickness={1.1}
+          glow={0.9}
+          followMouse
+          proximity={220}
+          onClick={() => setIsOpen(true)}
+          className="px-2 py-1 sm:px-3 sm:py-1.5 gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-[11px] group"
+          aria-label="Open Interactive Terminal"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+          <TerminalIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-green-400 group-hover:rotate-6 transition-transform" />
+          <span className="font-bold tracking-wider hidden sm:inline">TERMINAL</span>
+          <span className="text-[9px] sm:text-[10px] bg-green-500/10 text-green-300 px-1 sm:px-1.5 py-0.5 rounded border border-green-500/20 leading-none">~</span>
+        </SpecularButton>
+      </motion.div>
 
       {/* Terminal Modal Dialog */}
       <AnimatePresence>

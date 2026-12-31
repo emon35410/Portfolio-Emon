@@ -2,6 +2,14 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Zap, Volume2, VolumeX, Shield, Sparkles, X, ChevronRight } from 'lucide-react'
 import { superheroAudio } from '../utils/superheroAudio'
+import SpecularButton from './ui/SpecularButton'
+
+const MODE_ACCENT = {
+  cyber: { line: '#4ade80', base: '#14532d' },
+  thor: { line: '#38bdf8', base: '#0c4a6e' },
+  spiderman: { line: '#fb7185', base: '#881337' },
+  batman: { line: '#fbbf24', base: '#78350f' }
+}
 
 export const SuperheroFX = () => {
   // Modes: 'cyber' (default / clean), 'thor', 'spiderman', 'batman'
@@ -694,118 +702,159 @@ export const SuperheroFX = () => {
       {/* 5. Floating Hero Controller Widget */}
       <div
         id="hero-mode-widget"
-        className="fixed bottom-3 sm:bottom-20 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-6 z-[9990] flex items-center justify-center select-none max-w-[calc(100vw-16px)]"
+        className="fixed bottom-2.5 sm:bottom-[58px] left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-5 z-[9990] flex items-center justify-center select-none max-w-[calc(100vw-16px)]"
       >
         <AnimatePresence mode="wait">
           {isCollapsed ? (
-            <motion.button
+            <motion.div
               key="collapsed-btn"
-              initial={{ scale: 0.8, opacity: 0 }}
+              initial={{ scale: 0.85, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              onClick={() => setIsCollapsed(false)}
-              className="group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-full bg-slate-900/90 border border-white/15 backdrop-blur-xl shadow-2xl text-[11px] sm:text-xs font-mono text-white/90 hover:border-green-500/50 hover:shadow-[0_0_20px_rgba(34,197,94,0.3)] transition-all cursor-pointer whitespace-nowrap"
-              title="Open Hero Mode Selector (Press T for Thor, S for Spider-Man, B for Batman, M for Matrix)"
+              exit={{ scale: 0.85, opacity: 0 }}
             >
-              <Sparkles className="w-4 h-4 text-green-400 animate-spin" style={{ animationDuration: '6s' }} />
-              <span className="font-semibold uppercase tracking-wider">
-                {mode === 'cyber' ? 'CYBER' : mode === 'thor' ? '⚡ THOR' : mode === 'spiderman' ? '🕷️ SPIDER' : '🦇 BATMAN'}
-              </span>
-              <ChevronRight className="w-3.5 h-3.5 text-white/50 group-hover:translate-x-0.5 transition-transform" />
-            </motion.button>
+              <SpecularButton
+                size="none"
+                radius={999}
+                tint="#0f172a"
+                tintOpacity={0.9}
+                blur={14}
+                textColor="#f1f5f9"
+                lineColor={(MODE_ACCENT[mode] || MODE_ACCENT.cyber).line}
+                baseColor={(MODE_ACCENT[mode] || MODE_ACCENT.cyber).base}
+                intensity={1}
+                idleIntensity={0.35}
+                shineSize={12}
+                shineFade={36}
+                thickness={1.1}
+                glow={0.9}
+                followMouse
+                proximity={220}
+                onClick={() => setIsCollapsed(false)}
+                className="group px-2.5 sm:px-3 py-1 sm:py-1.5 gap-1.5 font-mono text-[10px] sm:text-[11px] whitespace-nowrap"
+                title="Open Hero Mode Selector (Press T for Thor, S for Spider-Man, B for Batman, M for Matrix)"
+              >
+                <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-green-400 animate-spin" style={{ animationDuration: '6s' }} />
+                <span className="font-semibold uppercase tracking-wider">
+                  {mode === 'cyber' ? 'CYBER' : mode === 'thor' ? '⚡ THOR' : mode === 'spiderman' ? '🕷️ SPIDER' : '🦇 BATMAN'}
+                </span>
+                <ChevronRight className="w-3 h-3 text-white/50 group-hover:translate-x-0.5 transition-transform" />
+              </SpecularButton>
+            </motion.div>
           ) : (
             <motion.div
               key="expanded-widget"
-              initial={{ y: 20, opacity: 0 }}
+              initial={{ y: 16, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 20, opacity: 0 }}
-              className="flex items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-2xl bg-slate-950/95 border border-white/10 backdrop-blur-xl shadow-[0_10px_35px_rgba(0,0,0,0.8)] text-xs max-w-full overflow-x-auto scrollbar-none"
+              exit={{ y: 16, opacity: 0 }}
+              className="max-w-full"
             >
-              {/* Cyber Mode (Default Clean) */}
-              <button
-                type="button"
-                onClick={() => switchMode('cyber')}
-                className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl font-mono text-[11px] sm:text-xs whitespace-nowrap transition-all cursor-pointer ${
-                  mode === 'cyber'
-                    ? 'bg-green-500/20 text-green-400 border border-green-500/40 shadow-[0_0_15px_rgba(34,197,94,0.3)]'
-                    : 'text-white/60 hover:text-white hover:bg-white/5'
-                }`}
-                title="Default Clean Cyber Matrix (Shortcut: M)"
+              <SpecularButton
+                as="div"
+                size="none"
+                radius={14}
+                tint="#020617"
+                tintOpacity={0.92}
+                blur={16}
+                textColor="#e2e8f0"
+                lineColor={(MODE_ACCENT[mode] || MODE_ACCENT.cyber).line}
+                baseColor={(MODE_ACCENT[mode] || MODE_ACCENT.cyber).base}
+                intensity={0.95}
+                idleIntensity={0.3}
+                shineSize={10}
+                shineFade={34}
+                thickness={1.1}
+                glow={0.8}
+                followMouse
+                proximity={240}
+                className="p-0.5 sm:p-1 max-w-full shadow-[0_8px_28px_rgba(0,0,0,0.75)]"
+                contentClassName="flex items-center gap-0.5 sm:gap-1 max-w-full overflow-x-auto scrollbar-none"
               >
-                <Shield className="w-3.5 h-3.5 flex-shrink-0" />
-                <span>Cyber</span>
-              </button>
+                {/* Cyber Mode (Default Clean) */}
+                <button
+                  type="button"
+                  onClick={() => switchMode('cyber')}
+                  className={`flex items-center gap-1 px-1.5 sm:px-2.5 py-1 rounded-[10px] font-mono text-[10px] sm:text-[11px] whitespace-nowrap transition-all cursor-pointer ${
+                    mode === 'cyber'
+                      ? 'bg-green-500/20 text-green-400 border border-green-500/40 shadow-[0_0_12px_rgba(34,197,94,0.28)]'
+                      : 'text-white/60 hover:text-white hover:bg-white/5 border border-transparent'
+                  }`}
+                  title="Default Clean Cyber Matrix (Shortcut: M)"
+                >
+                  <Shield className="w-3 h-3 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
+                  <span>Cyber</span>
+                </button>
 
-              {/* Thor Mode */}
-              <button
-                type="button"
-                onClick={() => switchMode('thor')}
-                className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl font-mono text-[11px] sm:text-xs whitespace-nowrap transition-all cursor-pointer ${
-                  mode === 'thor'
-                    ? 'bg-sky-500/25 text-sky-300 border border-sky-400/50 shadow-[0_0_20px_rgba(56,189,248,0.4)] font-bold'
-                    : 'text-white/60 hover:text-white hover:bg-white/5'
-                }`}
-                title="Thor: God of Thunder Mode (Shortcut: T). Click anywhere for Mjolnir & Stormbreaker thunder hammer strikes (Pure SFX)!"
-              >
-                <Zap className="w-3.5 h-3.5 text-sky-400 flex-shrink-0" />
-                <span>Thor</span>
-              </button>
+                {/* Thor Mode */}
+                <button
+                  type="button"
+                  onClick={() => switchMode('thor')}
+                  className={`flex items-center gap-1 px-1.5 sm:px-2.5 py-1 rounded-[10px] font-mono text-[10px] sm:text-[11px] whitespace-nowrap transition-all cursor-pointer ${
+                    mode === 'thor'
+                      ? 'bg-sky-500/25 text-sky-300 border border-sky-400/50 shadow-[0_0_16px_rgba(56,189,248,0.35)] font-bold'
+                      : 'text-white/60 hover:text-white hover:bg-white/5 border border-transparent'
+                  }`}
+                  title="Thor: God of Thunder Mode (Shortcut: T). Click anywhere for Mjolnir & Stormbreaker thunder hammer strikes (Pure SFX)!"
+                >
+                  <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-sky-400 flex-shrink-0" />
+                  <span>Thor</span>
+                </button>
 
-              {/* Spider-Man Mode */}
-              <button
-                type="button"
-                onClick={() => switchMode('spiderman')}
-                className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl font-mono text-[11px] sm:text-xs whitespace-nowrap transition-all cursor-pointer ${
-                  mode === 'spiderman'
-                    ? 'bg-red-500/25 text-rose-300 border border-rose-500/50 shadow-[0_0_20px_rgba(244,63,94,0.4)] font-bold'
-                    : 'text-white/60 hover:text-white hover:bg-white/5'
-                }`}
-                title="Spider-Man: Web-Slinger Mode (Shortcut: S). Click anywhere to shoot webs!"
-              >
-                <span className="text-sm leading-none flex-shrink-0">🕷️</span>
-                <span>Spidey</span>
-              </button>
+                {/* Spider-Man Mode */}
+                <button
+                  type="button"
+                  onClick={() => switchMode('spiderman')}
+                  className={`flex items-center gap-1 px-1.5 sm:px-2.5 py-1 rounded-[10px] font-mono text-[10px] sm:text-[11px] whitespace-nowrap transition-all cursor-pointer ${
+                    mode === 'spiderman'
+                      ? 'bg-red-500/25 text-rose-300 border border-rose-500/50 shadow-[0_0_16px_rgba(244,63,94,0.35)] font-bold'
+                      : 'text-white/60 hover:text-white hover:bg-white/5 border border-transparent'
+                  }`}
+                  title="Spider-Man: Web-Slinger Mode (Shortcut: S). Click anywhere to shoot webs!"
+                >
+                  <span className="text-[11px] sm:text-xs leading-none flex-shrink-0">🕷️</span>
+                  <span>Spidey</span>
+                </button>
 
-              {/* The Batman Mode */}
-              <button
-                type="button"
-                onClick={() => switchMode('batman')}
-                className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl font-mono text-[11px] sm:text-xs whitespace-nowrap transition-all cursor-pointer ${
-                  mode === 'batman'
-                    ? 'bg-amber-500/25 text-amber-300 border border-amber-400/50 shadow-[0_0_20px_rgba(245,158,11,0.4)] font-bold'
-                    : 'text-white/60 hover:text-white hover:bg-white/5'
-                }`}
-                title="The Batman: Dark Knight / Vengeance Mode (Shortcut: B). 1st Click: 'I'm Batman' + Batwing Whoosh, 2nd Click: 'I'm Vengeance' + Combat Strike!"
-              >
-                <span className="text-sm leading-none flex-shrink-0">🦇</span>
-                <span>Batman</span>
-              </button>
+                {/* The Batman Mode */}
+                <button
+                  type="button"
+                  onClick={() => switchMode('batman')}
+                  className={`flex items-center gap-1 px-1.5 sm:px-2.5 py-1 rounded-[10px] font-mono text-[10px] sm:text-[11px] whitespace-nowrap transition-all cursor-pointer ${
+                    mode === 'batman'
+                      ? 'bg-amber-500/25 text-amber-300 border border-amber-400/50 shadow-[0_0_16px_rgba(245,158,11,0.35)] font-bold'
+                      : 'text-white/60 hover:text-white hover:bg-white/5 border border-transparent'
+                  }`}
+                  title="The Batman: Dark Knight / Vengeance Mode (Shortcut: B). 1st Click: 'I'm Batman' + Batwing Whoosh, 2nd Click: 'I'm Vengeance' + Combat Strike!"
+                >
+                  <span className="text-[11px] sm:text-xs leading-none flex-shrink-0">🦇</span>
+                  <span>Batman</span>
+                </button>
 
-              <div className="w-[1px] h-4 bg-white/15 mx-0.5 flex-shrink-0" />
+                <div className="w-[1px] h-3 sm:h-3.5 bg-white/15 mx-0.5 flex-shrink-0" />
 
-              {/* Sound FX Toggle */}
-              <button
-                type="button"
-                onClick={handleToggleSound}
-                className={`p-1 sm:p-1.5 rounded-lg transition-all cursor-pointer flex-shrink-0 ${
-                  soundEnabled
-                    ? 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/40 shadow-[0_0_10px_rgba(234,179,8,0.3)]'
-                    : 'text-white/40 hover:text-white/70 hover:bg-white/5'
-                }`}
-                title={soundEnabled ? 'Sound FX: ON (Click to mute)' : 'Sound FX: Muted (Click to enable audio)'}
-              >
-                {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-              </button>
+                {/* Sound FX Toggle */}
+                <button
+                  type="button"
+                  onClick={handleToggleSound}
+                  className={`p-1 rounded-lg transition-all cursor-pointer flex-shrink-0 ${
+                    soundEnabled
+                      ? 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/40 shadow-[0_0_10px_rgba(234,179,8,0.28)]'
+                      : 'text-white/40 hover:text-white/70 hover:bg-white/5 border border-transparent'
+                  }`}
+                  title={soundEnabled ? 'Sound FX: ON (Click to mute)' : 'Sound FX: Muted (Click to enable audio)'}
+                >
+                  {soundEnabled ? <Volume2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> : <VolumeX className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}
+                </button>
 
-              {/* Minimize Widget */}
-              <button
-                type="button"
-                onClick={() => setIsCollapsed(true)}
-                className="p-1 sm:p-1.5 text-white/30 hover:text-white/80 rounded-lg hover:bg-white/5 transition-all cursor-pointer flex-shrink-0"
-                title="Minimize hero selector"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
+                {/* Minimize Widget */}
+                <button
+                  type="button"
+                  onClick={() => setIsCollapsed(true)}
+                  className="p-1 text-white/30 hover:text-white/80 rounded-lg hover:bg-white/5 transition-all cursor-pointer flex-shrink-0"
+                  title="Minimize hero selector"
+                >
+                  <X className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                </button>
+              </SpecularButton>
             </motion.div>
           )}
         </AnimatePresence>
