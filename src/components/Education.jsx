@@ -2,47 +2,46 @@ import { motion } from 'framer-motion'
 import { GraduationCap, MapPin, BookOpen, Award, Code2 } from 'lucide-react'
 import { HackerText } from './HackerText'
 
+const EDUCATION_DATA = [
+  {
+    type: "Academic",
+    degree: "B.Sc. in Computer Science & Engineering",
+    institution: "Metropolitan University, Sylhet",
+    period: "2023 Jan — 2026 Dec (Completed)",
+    location: "Sylhet, Bangladesh",
+    description: "Focused on Software Engineering, Artificial Intelligence, and Web Technologies. Completed B.Sc. thesis evaluating commercial and open-source Vision–Language Models for clinical decision support on handwritten prescriptions in Bangladesh.",
+    skills: ["Structure Programming","Data Structures", "Algorithms", "DBMS", "Artificial Intelligence", "Machine Learning", "Software Engineering And Design Patterns","Web Programming","Computer Networks","Operating Systems","Compiler Construction","Bioinformatics"]
+  },
+  {
+    type: "Certification",
+    degree: "Complete Web Development (Level-1)",
+    institution: "Programming Hero",
+    period: "In Progress (95% Complete)",
+    location: "Online (Jhankar Mahbub)",
+    description: "Intensive training on MERN Stack (MongoDB, Express, React, Node.js). Working on various full-stack industry projects.",
+    skills: ["React.js", "Firebase", "Tailwind CSS", "Node.js","MongoDB", "Express.js"],
+    progress: 95 
+  }
+]
+
+const CONTAINER_VARIANTS = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.2, delayChildren: 0.1 }
+  }
+}
+
+const CARD_VARIANTS = {
+  hidden: { opacity: 0, y: 32 },
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } 
+  }
+}
+
 const Education = () => {
-  const educationData = [
-    {
-      type: "Academic",
-      degree: "B.Sc. in Computer Science & Engineering",
-      institution: "Metropolitan University, Sylhet",
-      period: "2023 Jan — 2026 Dec (Completed)",
-      location: "Sylhet, Bangladesh",
-      description: "Focused on Software Engineering, Artificial Intelligence, and Web Technologies. Completed B.Sc. thesis evaluating commercial and open-source Vision–Language Models for clinical decision support on handwritten prescriptions in Bangladesh.",
-      skills: ["Structure Programming","Data Structures", "Algorithms", "DBMS", "Artificial Intelligence", "Machine Learning", "Software Engineering And Design Patterns","Web Programming","Computer Networks","Operating Systems","Compiler Construction","Bioinformatics"]
-    },
-    {
-      type: "Certification",
-      degree: "Complete Web Development (Level-1)",
-      institution: "Programming Hero",
-      period: "In Progress (95% Complete)",
-      location: "Online (Jhankar Mahbub)",
-      description: "Intensive training on MERN Stack (MongoDB, Express, React, Node.js). Working on various full-stack industry projects.",
-      skills: ["React.js", "Firebase", "Tailwind CSS", "Node.js","MongoDB", "Express.js"],
-      progress: 95 
-    }
-  ]
-
-  // Optimized Container Variants for Staggering
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.3, delayChildren: 0.2 }
-    }
-  }
-
-  // Optimized Card Variants with smooth easing
-  const cardVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } 
-    }
-  }
 
   return (
     <div className="py-6 md:py-8 relative overflow-hidden">
@@ -66,16 +65,16 @@ const Education = () => {
 
         {/* Education List with Staggered Animation */}
         <motion.div 
-          variants={containerVariants}
+          variants={CONTAINER_VARIANTS}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           className="max-w-4xl mx-auto space-y-8"
         >
-          {educationData.map((edu, index) => (
+          {EDUCATION_DATA.map((edu, index) => (
             <motion.div
               key={index}
-              variants={cardVariants}
+              variants={CARD_VARIANTS}
               className="relative group p-5 rounded-[2.5rem] bg-[#0f172a]/40 backdrop-blur-xl border border-white/5 hover:border-green-500/30 transition-all duration-500 shadow-2xl overflow-hidden"
             >
               {/* Background Icon Decoration */}
@@ -111,7 +110,8 @@ const Education = () => {
                       <motion.div 
                         initial={{ width: 0 }}
                         whileInView={{ width: `${edu.progress}%` }}
-                        transition={{ duration: 1.5, delay: 0.8, ease: "circOut" }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1.2, delay: 0.4, ease: "circOut" }}
                         className="h-full bg-green-500 shadow-[0_0_15px_#22c55e]"
                       />
                     </div>

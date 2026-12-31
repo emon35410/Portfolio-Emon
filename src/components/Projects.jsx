@@ -1,6 +1,5 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { useState } from "react";
 import { ExternalLink, Github, ImageOff, FolderOpen } from "lucide-react";
 import EmptyState from "./EmptyState";
 
@@ -67,11 +66,7 @@ const ProjectImage = ({ src, mobileSrc, alt }) => {
   );
 };
 
-const Projects = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.1 });
-
-  const projects = [
+const PROJECTS = [
     {
       title: "Red Avengers",
       category: "Full-Stack MERN",
@@ -203,22 +198,26 @@ const Projects = () => {
     }
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.2 },
-    },
-  };
+const CONTAINER_VARIANTS = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+  },
+};
 
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
+const CARD_VARIANTS = {
+  hidden: { opacity: 0, y: 28 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const Projects = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: 0.1 });
 
   return (
     <div className="py-6 md:py-8 relative" ref={ref}>
@@ -243,7 +242,7 @@ const Projects = () => {
         </motion.div>
 
         {/* Project Grid with Spotlight & 3D Tilt */}
-        {projects.length === 0 ? (
+        {PROJECTS.length === 0 ? (
           <EmptyState
             icon={FolderOpen}
             title="No projects to display"
@@ -251,13 +250,13 @@ const Projects = () => {
           />
         ) : (
         <motion.div
-          variants={containerVariants}
+          variants={CONTAINER_VARIANTS}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
           className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 lg:gap-10"
         >
-          {projects.map((project, index) => (
-            <motion.div key={index} variants={cardVariants} className="h-full">
+          {PROJECTS.map((project) => (
+            <motion.div key={project.title} variants={CARD_VARIANTS} className="h-full">
               <SpotlightCard
                 enableTilt={true}
                 spotlightColor="rgba(34, 197, 94, 0.18)"

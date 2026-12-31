@@ -30,29 +30,51 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [scrolled, setScrolled] = useState(false)
+  const [showElectricLogo, setShowElectricLogo] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 640 : false
+  )
 
-  // Scroll logic
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-      const sections = navItems.map(item => item.href.substring(1))
-      const scrollPosition = window.scrollY + 100
+    const mq = window.matchMedia('(min-width: 640px)')
+    const onChange = (e) => setShowElectricLogo(e.matches)
+    setShowElectricLogo(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
-      for (const section of sections) {
+  // Throttled scroll spy (1 check per animation frame, no redundant state updates)
+  useEffect(() => {
+    const sectionIds = navItems.map((item) => item.href.substring(1))
+    let rafId = 0
+
+    const update = () => {
+      rafId = 0
+      const isScrolled = window.scrollY > 50
+      setScrolled((prev) => (prev === isScrolled ? prev : isScrolled))
+
+      const scrollPosition = window.scrollY + 120
+      for (const section of sectionIds) {
         const element = document.getElementById(section)
-        if (element) {
-          const offsetTop = element.offsetTop
-          const offsetHeight = element.offsetHeight
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section)
-            break
-          }
+        if (!element) continue
+        const offsetTop = element.offsetTop
+        const offsetHeight = element.offsetHeight
+        if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+          setActiveSection((prev) => (prev === section ? prev : section))
+          break
         }
       }
     }
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   // Descriptive page title for the section currently in view
@@ -133,30 +155,32 @@ const Navbar = () => {
             height={40}
             className="w-10 h-10 object-contain rounded-lg shadow-lg shadow-green-500/20"
           />
-          <div
-            className="hidden sm:block w-[176px] h-[68px] -my-3 -ml-4 -mr-5 relative pointer-events-auto"
-            style={{
-              WebkitMaskImage: 'radial-gradient(ellipse 74% 64% at 50% 50%, #000 52%, transparent 100%)',
-              maskImage: 'radial-gradient(ellipse 74% 64% at 50% 50%, #000 52%, transparent 100%)'
-            }}
-          >
-            <ElectricLogo
-              src="/emon-text-logo.svg"
-              color="#d1fae5"
-              glowColor="#22c55e"
-              scale={0.58}
-              glow={0.65}
-              thickness={1.15}
-              strands={3}
-              bend={0.35}
-              crackle={1.05}
-              arcs={0.8}
-              fill={0.22}
-              speed={2.2}
-              cursorRadius={55}
-              interactive
-            />
-          </div>
+          {showElectricLogo && (
+            <div
+              className="hidden sm:block w-[176px] h-[68px] -my-3 -ml-4 -mr-5 relative pointer-events-auto"
+              style={{
+                WebkitMaskImage: 'radial-gradient(ellipse 74% 64% at 50% 50%, #000 52%, transparent 100%)',
+                maskImage: 'radial-gradient(ellipse 74% 64% at 50% 50%, #000 52%, transparent 100%)'
+              }}
+            >
+              <ElectricLogo
+                src="/emon-text-logo.svg"
+                color="#d1fae5"
+                glowColor="#22c55e"
+                scale={0.58}
+                glow={0.65}
+                thickness={1.15}
+                strands={3}
+                bend={0.35}
+                crackle={1.05}
+                arcs={0.8}
+                fill={0.22}
+                speed={2.2}
+                cursorRadius={55}
+                interactive
+              />
+            </div>
+          )}
           <span className="sr-only">EMON.</span>
         </motion.a>
 

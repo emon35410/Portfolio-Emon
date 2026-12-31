@@ -29,7 +29,7 @@ const Footer = () => {
           </motion.div>
 
           {/* Social Links - Precise & Functional */}
-          <nav className="flex items-center gap-10">
+          <nav aria-label="Footer social links" className="flex items-center gap-10">
              <a 
                href="https://github.com/emon35410" 
                target="_blank" 
@@ -63,6 +63,7 @@ const Footer = () => {
             <motion.p 
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
               transition={{ delay: 0.2 }}
               className="text-[9px] md:text-[10px] uppercase tracking-[0.5em] text-gray-600 font-bold text-center"
             >

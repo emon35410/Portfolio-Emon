@@ -13,7 +13,7 @@ import {
   ExternalLink
 } from 'lucide-react'
 import { HackerText } from './HackerText'
-import { SpotlightCard } from './SpotlightCard'
+import PixelCard from './ui/PixelCard'
 import bwjLogo from '../assets/experience/bwj-tech.jpg'
 import intelligencyLogo from '../assets/experience/intelligency-solutions.jpg'
 import shahidCadetLogo from '../assets/experience/shahid-cadet.jpg'
@@ -144,111 +144,133 @@ const Experience = () => {
 
             return (
               <motion.div key={expIndex} variants={cardVariants} className="h-full">
-                <SpotlightCard
-                  enableTilt={false}
-                  spotlightColor="rgba(16, 185, 129, 0.14)"
-                  className="relative h-full flex flex-col justify-between p-6 sm:p-7 md:p-8 rounded-3xl bg-[#070d1b]/90 border border-white/5 hover:border-emerald-500/30 transition-all duration-500 shadow-2xl overflow-hidden group"
+                <PixelCard
+                  colors={['#a7f3d0', '#34d399', '#10b981']}
+                  glowColor="#10b981"
+                  shape="square"
+                  origin="pointer"
+                  gap={6}
+                  pixelSize={2.2}
+                  speed={35}
+                  revealDuration={600}
+                  spotlight={0.55}
+                  glow={0.55}
+                  opacity={0.35}
+                  fade={0.7}
+                  trigger="hover"
+                  radius={24}
+                  clickPulse
+                  intro
+                  introDelay={expIndex * 180}
+                  theme="dark"
+                  style={{ width: '100%', height: '100%', background: 'linear-gradient(180deg, rgba(10, 16, 30, 0.94) 0%, rgba(7, 13, 27, 0.96) 100%)' }}
+                  className="border border-white/5 hover:border-emerald-500/35 transition-colors duration-500"
                 >
-                  {/* Background Watermark Icon */}
-                  <div className="absolute -right-6 -top-6 text-white/[0.02] group-hover:text-emerald-500/[0.06] group-hover:scale-105 group-hover:rotate-6 transition-all duration-700 pointer-events-none select-none">
-                    <Icon size={190} strokeWidth={1} />
-                  </div>
-
-                  {/* Card Content Top */}
-                  <div className="relative z-10">
-                    {/* Header Row: Company Logo / Icon + Timeline Badge */}
-                    <div className="flex items-center justify-between gap-3 mb-6">
-                      {exp.logo ? (
-                        <div className="w-14 h-14 rounded-2xl bg-white p-1.5 border border-emerald-500/20 flex items-center justify-center group-hover:scale-105 group-hover:border-emerald-400/60 transition-all duration-300 shadow-[0_0_20px_rgba(16,185,129,0.15)] overflow-hidden shrink-0">
-                          <img
-                            src={exp.logo}
-                            alt={exp.company}
-                            className="w-full h-full object-contain rounded-xl"
-                            loading="lazy"
-                          />
-                        </div>
-                      ) : (
-                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 group-hover:border-emerald-400/60 transition-all duration-300 shadow-[0_0_20px_rgba(16,185,129,0.15)] shrink-0">
-                          <Icon size={26} strokeWidth={1.8} />
-                        </div>
-                      )}
-
-                      {exp.isCurrent ? (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 shadow-sm shadow-emerald-500/20">
-                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                          <span>{exp.period}</span>
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold tracking-wider bg-white/5 text-gray-300 border border-white/10">
-                          <Calendar size={12} className="text-gray-400" />
-                          <span>{exp.period}</span>
-                        </span>
-                      )}
+                  <div className="relative h-full w-full flex flex-col justify-between p-6 sm:p-7 md:p-8 select-text">
+                    {/* Background Watermark Icon */}
+                    <div className="absolute -right-6 -top-6 text-white/[0.02] group-hover:text-emerald-500/[0.06] group-hover:scale-105 group-hover:rotate-6 transition-all duration-700 pointer-events-none select-none">
+                      <Icon size={190} strokeWidth={1} />
                     </div>
 
-                    {/* Role & Company */}
-                    <div>
-                      <h4 className="text-lg sm:text-xl font-bold text-white tracking-tight group-hover:text-emerald-400 transition-colors">
-                        {exp.role}
-                      </h4>
-                      {exp.website ? (
-                        <a
-                          href={exp.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-emerald-400/90 hover:text-emerald-300 transition-colors mt-1 group/link"
-                          title={`Visit ${exp.company} website`}
-                        >
-                          <Building2 size={13} className="text-emerald-400 flex-shrink-0" />
-                          <span>{exp.company}</span>
-                          <ExternalLink size={12} className="opacity-70 group-hover/link:opacity-100 transition-opacity" />
-                        </a>
-                      ) : (
-                        <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-emerald-400/90 mt-1">
-                          <Building2 size={13} className="text-emerald-400 flex-shrink-0" />
-                          <span>{exp.company}</span>
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Description */}
-                    <p className="mt-4 text-xs sm:text-sm text-gray-300/90 leading-relaxed italic border-l-2 border-emerald-500/40 pl-3.5 bg-white/[0.01] py-1 rounded-r-lg">
-                      &quot;{exp.description}&quot;
-                    </p>
-
-                    {/* Responsibility Points */}
-                    <div className="space-y-2.5 mt-5 border-t border-white/5 pt-5">
-                      {exp.points.map((item, idx) => {
-                        const PointIcon = item.icon
-                        return (
-                          <div
-                            key={idx}
-                            className="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04] hover:bg-white/[0.05] hover:border-emerald-500/20 transition-all duration-300"
-                          >
-                            <PointIcon size={14} className="text-emerald-400 shrink-0 mt-0.5" />
-                            <p className="text-xs text-gray-300 font-medium leading-relaxed">
-                              {item.text}
-                            </p>
+                    {/* Card Content Top */}
+                    <div className="relative z-10">
+                      {/* Header Row: Company Logo / Icon + Timeline Badge */}
+                      <div className="flex items-center justify-between gap-3 mb-6">
+                        {exp.logo ? (
+                          <div className="w-14 h-14 rounded-2xl bg-white p-1.5 border border-emerald-500/20 flex items-center justify-center group-hover:scale-105 group-hover:border-emerald-400/60 transition-all duration-300 shadow-[0_0_20px_rgba(16,185,129,0.15)] overflow-hidden shrink-0">
+                            <img
+                              src={exp.logo}
+                              alt={exp.company}
+                              width={56}
+                              height={56}
+                              decoding="async"
+                              className="w-full h-full object-contain rounded-xl"
+                              loading="lazy"
+                            />
                           </div>
-                        )
-                      })}
-                    </div>
-                  </div>
+                        ) : (
+                          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 group-hover:border-emerald-400/60 transition-all duration-300 shadow-[0_0_20px_rgba(16,185,129,0.15)] shrink-0">
+                            <Icon size={26} strokeWidth={1.8} />
+                          </div>
+                        )}
 
-                  {/* Skills / Badges Footer */}
-                  <div className="relative z-10 pt-5 mt-5 border-t border-white/5">
-                    <div className="flex flex-wrap gap-1.5">
-                      {exp.skills.map((skill, sIdx) => (
-                        <span
-                          key={sIdx}
-                          className="text-[10px] sm:text-[11px] font-mono font-semibold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 hover:border-emerald-500/40 transition-colors"
-                        >
-                          {skill}
-                        </span>
-                      ))}
+                        {exp.isCurrent ? (
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 shadow-sm shadow-emerald-500/20">
+                            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                            <span>{exp.period}</span>
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold tracking-wider bg-white/5 text-gray-300 border border-white/10">
+                            <Calendar size={12} className="text-gray-400" />
+                            <span>{exp.period}</span>
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Role & Company */}
+                      <div>
+                        <h4 className="text-lg sm:text-xl font-bold text-white tracking-tight group-hover:text-emerald-400 transition-colors">
+                          {exp.role}
+                        </h4>
+                        {exp.website ? (
+                          <a
+                            href={exp.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-emerald-400/90 hover:text-emerald-300 transition-colors mt-1 group/link"
+                            title={`Visit ${exp.company} website`}
+                          >
+                            <Building2 size={13} className="text-emerald-400 flex-shrink-0" />
+                            <span>{exp.company}</span>
+                            <ExternalLink size={12} className="opacity-70 group-hover/link:opacity-100 transition-opacity" />
+                          </a>
+                        ) : (
+                          <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-emerald-400/90 mt-1">
+                            <Building2 size={13} className="text-emerald-400 flex-shrink-0" />
+                            <span>{exp.company}</span>
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Description */}
+                      <p className="mt-4 text-xs sm:text-sm text-gray-300/90 leading-relaxed italic border-l-2 border-emerald-500/40 pl-3.5 bg-white/[0.01] py-1 rounded-r-lg">
+                        &quot;{exp.description}&quot;
+                      </p>
+
+                      {/* Responsibility Points */}
+                      <div className="space-y-2.5 mt-5 border-t border-white/5 pt-5">
+                        {exp.points.map((item, idx) => {
+                          const PointIcon = item.icon
+                          return (
+                            <div
+                              key={idx}
+                              className="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04] hover:bg-white/[0.05] hover:border-emerald-500/20 transition-all duration-300"
+                            >
+                              <PointIcon size={14} className="text-emerald-400 shrink-0 mt-0.5" />
+                              <p className="text-xs text-gray-300 font-medium leading-relaxed">
+                                {item.text}
+                              </p>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Skills / Badges Footer */}
+                    <div className="relative z-10 pt-5 mt-5 border-t border-white/5">
+                      <div className="flex flex-wrap gap-1.5">
+                        {exp.skills.map((skill, sIdx) => (
+                          <span
+                            key={sIdx}
+                            className="text-[10px] sm:text-[11px] font-mono font-semibold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 hover:border-emerald-500/40 transition-colors"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </SpotlightCard>
+                </PixelCard>
               </motion.div>
             )
           })}

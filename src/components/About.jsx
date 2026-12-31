@@ -3,30 +3,30 @@ import { useRef } from 'react'
 import { Code, Smartphone, Zap, Heart, History, Trophy, Star } from 'lucide-react'
 import { HackerText } from './HackerText'
 
+const SERVICES = [
+  {
+    icon: Code,
+    title: 'Web Development',
+    description: 'Building fast and scalable websites using modern stacks like React and Tailwind.',
+    delay: 0.1
+  },
+  {
+    icon: Smartphone,
+    title: 'Responsive Design',
+    description: 'Ensuring your website looks perfect on every screen size, from mobile to desktop.',
+    delay: 0.2
+  },
+  {
+    icon: Zap,
+    title: 'Performance',
+    description: 'Optimizing code and assets to ensure the fastest loading times for your users.',
+    delay: 0.3
+  }
+]
+
 const About = () => {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, threshold: 0.1 })
-
-  const services = [
-    {
-      icon: Code,
-      title: 'Web Development',
-      description: 'Building fast and scalable websites using modern stacks like React and Tailwind.',
-      delay: 0.1
-    },
-    {
-      icon: Smartphone,
-      title: 'Responsive Design',
-      description: 'Ensuring your website looks perfect on every screen size, from mobile to desktop.',
-      delay: 0.2
-    },
-    {
-      icon: Zap,
-      title: 'Performance',
-      description: 'Optimizing code and assets to ensure the fastest loading times for your users.',
-      delay: 0.3
-    }
-  ]
+  const isInView = useInView(ref, { once: true, amount: 0.1 })
 
   return (
     <div className="py-4" ref={ref}>
@@ -124,7 +124,7 @@ const About = () => {
 
         {/* Services Grid */}
         <div className="grid md:grid-cols-3 gap-6">
-          {services.map((service, idx) => (
+          {SERVICES.map((service, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 20 }}

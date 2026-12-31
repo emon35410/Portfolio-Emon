@@ -1,11 +1,18 @@
 import { useEffect } from 'react'
 import { motion, useMotionValue, useTransform, animate } from 'framer-motion'
-import { Download, ArrowRight, Terminal as TerminalIcon } from 'lucide-react'
+import { Download, ArrowRight, Terminal as TerminalIcon, BadgeCheck, Fingerprint } from 'lucide-react'
 import Emon from '../assets/Emon-Image.webp'
 import { HackerText } from './HackerText'
 import { MagneticButton } from './MagneticButton'
 import ParticleText from './ParticleText'
-import ProfileCard from './ui/ProfileCard'
+import ReflectiveCard from './ui/ReflectiveCard'
+
+const HERO_ROLES = [
+  "MERN Stack Developer",
+  "Software Engineer",
+  "Web Developer",
+  "React Specialist"
+]
 
 // --- Typewriter Sub-Component ---
 const Typewriter = ({ texts }) => {
@@ -115,12 +122,7 @@ const Hero = () => {
           >
             I am a&nbsp;
             <span className="text-green-500 font-bold">
-              <Typewriter texts={[
-                "MERN Stack Developer",
-                "Software Engineer",
-                "Web Developer",
-                "React Specialist"
-              ]} />
+              <Typewriter texts={HERO_ROLES} />
             </span>
             <motion.span
               animate={{ opacity: [0, 1, 0] }}
@@ -190,7 +192,7 @@ const Hero = () => {
           </motion.div>
         </motion.div>
 
-        {/* Profile Card Section */}
+        {/* Reflective Metallic Profile Card Section */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -199,28 +201,76 @@ const Hero = () => {
         >
           <div className="relative">
             <div className="absolute -inset-10 rounded-full bg-green-500/10 blur-[100px] pointer-events-none" />
-            <ProfileCard
-              name="Mahmudul Hasan Emon"
-              title="MERN Stack Developer & Software Engineer"
-              handle="emon35410"
-              status="Open for Work"
-              statusColor="#22c55e"
-              contactText="Contact"
-              avatarUrl={Emon}
-              miniAvatarUrl={Emon}
-              holo={0.8}
-              glare={0.5}
-              tiltStrength={12}
-              parallax={8}
-              radius={20}
-              enableTilt={true}
-              intro={true}
-              showUserInfo={true}
-              enableMobileTilt={false}
+            <ReflectiveCard
               theme="dark"
-              onContactClick={handleContactClick}
+              tint="#d1fae5"
+              metalness={1}
+              roughness={0.28}
+              blurStrength={6}
+              shine={1.15}
+              bevel={3.5}
+              glare={0.55}
+              enableTilt={true}
+              tiltStrength={12}
+              intro={true}
+              width="clamp(290px, 86vw, 340px)"
+              height="clamp(430px, 124vw, 490px)"
+              radius={24}
               className="relative z-10"
-            />
+            >
+              {/* Top Metallic Header */}
+              <div className="flex items-center justify-between gap-3 text-[12px] leading-5 mb-3">
+                <span className="inline-flex items-center gap-1.5 font-medium text-white/95 tracking-wide">
+                  <BadgeCheck className="h-4 w-4 text-emerald-400" strokeWidth={2} />
+                  Verified Dev
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-white/70 font-mono text-[11px]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] animate-pulse" />
+                  Open for Work
+                </span>
+              </div>
+
+              {/* Hero Portrait Frame */}
+              <div className="relative flex-1 min-h-0 w-full overflow-hidden rounded-2xl border border-white/15 bg-slate-950/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_24px_-12px_rgba(0,0,0,0.8)]">
+                <img
+                  src={Emon}
+                  alt="Mahmudul Hasan Emon — Web & MERN Stack Developer"
+                  fetchPriority="high"
+                  decoding="async"
+                  draggable={false}
+                  className="h-full w-full object-cover object-[50%_75%] select-none pointer-events-none"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                <div className="absolute bottom-3 left-3.5 right-3.5">
+                  <h3 className="m-0 text-[20px] sm:text-[22px] font-bold leading-tight tracking-[-0.02em] text-white drop-shadow">
+                    Mahmudul Hasan Emon
+                  </h3>
+                  <p className="mb-0 mt-0.5 text-[12px] text-emerald-300/90 font-medium">
+                    MERN Stack Developer &amp; Software Engineer
+                  </p>
+                </div>
+              </div>
+
+              {/* Bottom Metallic ID & Contact Strip */}
+              <div className="mt-3.5 flex items-center justify-between gap-3">
+                <div className="flex min-w-0 flex-col">
+                  <span className="text-[10px] uppercase tracking-[0.18em] text-white/45 font-mono">
+                    Sylhet · MU CSE 58
+                  </span>
+                  <span className="overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[13px] tracking-wide text-white/90">
+                    @emon35410
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleContactClick}
+                  title="Jump to Contact"
+                  className="relative flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-white/[0.08] hover:bg-emerald-500/20 border border-white/15 hover:border-emerald-400/50 text-emerald-300 transition-all cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
+                >
+                  <Fingerprint className="h-5 w-5" strokeWidth={1.7} />
+                </button>
+              </div>
+            </ReflectiveCard>
           </div>
         </motion.div>
 
