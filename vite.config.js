@@ -14,13 +14,8 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (!id.includes('node_modules')) return undefined
-          if (id.includes('react-dom') || id.includes('/react/') || id.includes('\\react\\')) {
-            return 'react-vendor'
-          }
-          if (id.includes('framer-motion')) return 'motion-vendor'
-          if (id.includes('lucide-react') || id.includes('react-icons')) return 'icons-vendor'
           if (id.includes('ogl') || id.includes('@studio-freight/lenis')) return 'fx-vendor'
-          return 'vendor'
+          return undefined
         },
       },
     },
