@@ -61,7 +61,7 @@ const moments = [
     id: 'stories-in-frames',
     title: 'Stories in Frames',
     category: 'Photography',
-    date: 'MUPS',
+    date: 'Dec 2025',
     caption:
       'Participated in "Stories in Frames" — a visual storytelling seminar and photography contest hosted by the Metropolitan University Photographic Society (MUPS) — and received the Certificate of Participation on stage.',
     image: photographyContestImg,

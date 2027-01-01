@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { motion, useMotionValue, useTransform, animate } from 'framer-motion'
-import { Download, ArrowRight, Terminal as TerminalIcon, BadgeCheck, Fingerprint } from 'lucide-react'
+import { FileText, ArrowRight, Terminal as TerminalIcon, BadgeCheck, Fingerprint, ExternalLink } from 'lucide-react'
 import Emon from '../assets/Emon-Image.webp'
 import { HackerText } from './HackerText'
 import { MagneticButton } from './MagneticButton'
@@ -161,17 +161,19 @@ const Hero = () => {
               </motion.button>
             </MagneticButton>
             
-            {/* Resume Button */}
+            {/* Resume Button — opens PDF directly in browser tab for instant reading */}
             <MagneticButton strength={0.25}>
               <motion.a
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                href="/MAHMUDUL_HASAN_EMON.pdf" 
-                download="MAHMUDUL_HASAN_EMON.pdf" 
+                href="/MAHMUDUL_HASAN_EMON.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="border border-white/10 text-white px-6 py-3.5 rounded-xl text-sm font-bold hover:border-green-500/50 hover:bg-green-500/5 transition-all flex items-center gap-2"
               >
-                <Download size={16} />
-                Download Resume
+                <FileText size={16} />
+                View Resume
+                <ExternalLink size={13} className="opacity-70" />
               </motion.a>
             </MagneticButton>
 
